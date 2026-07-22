@@ -572,18 +572,45 @@ Demon's Horn + Kinetic Blast
 
 
 
-
 <h3>
 Aura Effect Aurabot
 </h3>
 
+<h4>
+🔥 Fire Damage Sources
+</h4>
 
 <p>
-Flame Link Fire:
+Demon's Horn:
+{" "}
+{DemonsHorn.addedFire.toFixed(1)}
+</p>
+
+<p>
+Anger:
+{" "}
+{auraResult.angerFire.toFixed(1)}
+</p>
+
+<p>
+Flame Link:
 {" "}
 {auraFlameLink.totalAddedFire.toFixed(1)}
 </p>
 
+<p>
+<b>
+Total Added Fire:
+{" "}
+{(
+    DemonsHorn.addedFire +
+    auraResult.angerFire +
+    auraFlameLink.totalAddedFire
+).toFixed(1)}
+</b>
+</p>
+
+<hr />
 
 <p>
 Smite Lightning:
@@ -591,13 +618,11 @@ Smite Lightning:
 {auraSmite.scaledLightning.toFixed(3)}
 </p>
 
-
 <p>
 Stormblast:
 {" "}
 {auraStormblast.takenMultiplier.toFixed(2)}
 </p>
-
 
 <p>
 Hit:
@@ -605,23 +630,17 @@ Hit:
 {auraKB.hitDamage.toFixed(1)}
 </p>
 
-
 <p>
 Attack Speed:
 {" "}
 {auraKB.attackSpeed.toFixed(2)}
 </p>
 
-
 <p>
 DPS:
 {" "}
 {auraKB.dps.toFixed(1)}
 </p>
-
-
-
-
 
 <h3>
 Flame Link Aurabot
