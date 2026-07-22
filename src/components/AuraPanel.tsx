@@ -500,7 +500,7 @@ Number(e.target.value)
 
 <label>
 
-Fire Resistance Aura:
+Fire Resistance Aura 75% purity of ele and fire:
 
 <input
 
