@@ -1,32 +1,30 @@
 interface FlameLinkPanelProps {
 
-
     life:number;
-
     setLife:(value:number)=>void;
 
 
-
     flameLevel:number;
-
     setFlameLevel:(value:number)=>void;
 
 
-
     linkEffect:number;
-
     setLinkEffect:(value:number)=>void;
 
 
+    // =====================
+    // AURABOT EFFECT
+    // =====================
+
+    auraEffect:number;
+    setAuraEffect:(value:number)=>void;
+
 
     smiteLevel:number;
-
     setSmiteLevel:(value:number)=>void;
 
 
-
     stormblastLevel:number;
-
     setStormblastLevel:(value:number)=>void;
 
 
@@ -35,29 +33,20 @@ interface FlameLinkPanelProps {
     // ENMITY EMBRACE
     // =====================
 
-
     fireResistance:number;
-
     setFireResistance:(value:number)=>void;
 
 
-
     fireAuraEnabled:boolean;
-
     setFireAuraEnabled:(value:boolean)=>void;
 
 
-
     fireAuraEffect:number;
-
     setFireAuraEffect:(value:number)=>void;
 
 
-
     reducedFireResistance:number;
-
     setReducedFireResistance:(value:number)=>void;
-
 
 }
 
@@ -68,56 +57,43 @@ interface FlameLinkPanelProps {
 export default function FlameLinkPanel({
 
 
-
     life,
-
     setLife,
 
 
-
     flameLevel,
-
     setFlameLevel,
 
 
-
     linkEffect,
-
     setLinkEffect,
 
 
+    auraEffect,
+    setAuraEffect,
+
 
     smiteLevel,
-
     setSmiteLevel,
 
 
-
     stormblastLevel,
-
     setStormblastLevel,
 
 
-
-    // ENMITY
-
     fireResistance,
-
     setFireResistance,
 
 
     fireAuraEnabled,
-
     setFireAuraEnabled,
 
 
     fireAuraEffect,
-
     setFireAuraEffect,
 
 
     reducedFireResistance,
-
     setReducedFireResistance
 
 
@@ -126,13 +102,9 @@ export default function FlameLinkPanel({
 
 
 
-
-
 return (
 
-
 <div className="panel">
-
 
 
 <h2>
@@ -142,22 +114,15 @@ Flame Link Support
 
 
 
-
-
 <label>
-
 
 Carry Life:
 
-
 <input
-
 
 type="number"
 
-
 value={life}
-
 
 onChange={e=>
 
@@ -169,9 +134,7 @@ onChange={e=>
 
 }
 
-
 />
-
 
 </label>
 
@@ -179,23 +142,15 @@ onChange={e=>
 
 
 
-
-
-
 <label>
-
 
 Flame Link Level:
 
-
 <input
-
 
 type="number"
 
-
 value={flameLevel}
-
 
 onChange={e=>
 
@@ -207,9 +162,7 @@ onChange={e=>
 
 }
 
-
 />
-
 
 </label>
 
@@ -217,23 +170,15 @@ onChange={e=>
 
 
 
-
-
-
 <label>
 
-
-Link Effect:
-
+Flame Link Effect:
 
 <input
 
-
 type="number"
 
-
 value={linkEffect}
-
 
 onChange={e=>
 
@@ -245,14 +190,42 @@ onChange={e=>
 
 }
 
-
 />
-
 
 </label>
 
 
 
+
+
+<h3>
+Aurabot
+</h3>
+
+
+<label>
+
+Aura Effect:
+
+<input
+
+type="number"
+
+value={auraEffect}
+
+onChange={e=>
+
+    setAuraEffect(
+
+        Number(e.target.value)
+
+    )
+
+}
+
+/>
+
+</label>
 
 
 
@@ -265,21 +238,15 @@ Enmity's Embrace
 
 
 
-
 <label>
-
 
 Fire Resistance:
 
-
 <input
-
 
 type="number"
 
-
 value={fireResistance}
-
 
 onChange={e=>
 
@@ -291,9 +258,7 @@ onChange={e=>
 
 }
 
-
 />
-
 
 </label>
 
@@ -301,22 +266,15 @@ onChange={e=>
 
 
 
-
-
 <label>
-
 
 Resistance Aura:
 
-
 <input
-
 
 type="checkbox"
 
-
 checked={fireAuraEnabled}
-
 
 onChange={e=>
 
@@ -328,9 +286,7 @@ onChange={e=>
 
 }
 
-
 />
-
 
 </label>
 
@@ -338,23 +294,15 @@ onChange={e=>
 
 
 
-
-
-
 <label>
-
 
 Aura Effect:
 
-
 <input
-
 
 type="number"
 
-
 value={fireAuraEffect}
-
 
 onChange={e=>
 
@@ -366,9 +314,7 @@ onChange={e=>
 
 }
 
-
 />
-
 
 </label>
 
@@ -376,22 +322,15 @@ onChange={e=>
 
 
 
-
-
 <label>
-
 
 Reduced Fire Resistance:
 
-
 <input
-
 
 type="number"
 
-
 value={reducedFireResistance}
-
 
 onChange={e=>
 
@@ -403,14 +342,9 @@ onChange={e=>
 
 }
 
-
 />
 
-
 </label>
-
-
-
 
 
 
@@ -425,21 +359,15 @@ Smite / Stormblast
 
 
 
-
 <label>
-
 
 Smite Level:
 
-
 <input
-
 
 type="number"
 
-
 value={smiteLevel}
-
 
 onChange={e=>
 
@@ -451,9 +379,7 @@ onChange={e=>
 
 }
 
-
 />
-
 
 </label>
 
@@ -461,23 +387,15 @@ onChange={e=>
 
 
 
-
-
-
 <label>
-
 
 Stormblast Level:
 
-
 <input
-
 
 type="number"
 
-
 value={stormblastLevel}
-
 
 onChange={e=>
 
@@ -489,19 +407,13 @@ onChange={e=>
 
 }
 
-
 />
-
 
 </label>
 
 
 
-
-
-
 </div>
-
 
 );
 

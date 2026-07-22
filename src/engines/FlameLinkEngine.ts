@@ -1,7 +1,5 @@
 import {
-
     getFlameLinkData
-
 } from "../data/FlameLinkData";
 
 
@@ -16,10 +14,16 @@ export interface FlameLinkInput {
     flameLinkLevel:number;
 
 
+    // Flame Link vlastní effect
     linkBuffEffect:number;
 
 
+    // Aurabot Aura Effect
+    auraEffect:number;
+
+
 }
+
 
 
 
@@ -36,7 +40,13 @@ export interface FlameLinkResult {
     baseFire:number;
 
 
-    effectMultiplier:number;
+    linkEffectMultiplier:number;
+
+
+    auraEffectMultiplier:number;
+
+
+    totalEffectMultiplier:number;
 
 
     totalAddedFire:number;
@@ -70,6 +80,8 @@ export function calculateFlameLink(
 
 
 
+    // průměrný fire damage z gemu
+
     const flatFire =
 
 
@@ -92,8 +104,9 @@ export function calculateFlameLink(
 
 
 
+
     // Flame Link:
-    // 5% maximum life jako flat fire
+    // 5% maximum life jako added fire
 
     const lifeFire =
 
@@ -103,6 +116,7 @@ export function calculateFlameLink(
         *
 
         0.05;
+
 
 
 
@@ -123,7 +137,10 @@ export function calculateFlameLink(
 
 
 
-    const effectMultiplier =
+
+    // vlastní Flame Link Effect
+
+    const linkEffectMultiplier =
 
 
         1
@@ -145,6 +162,65 @@ export function calculateFlameLink(
 
 
 
+
+    // Aurabot Effect
+
+    const auraEffectMultiplier =
+
+
+        1
+
+        +
+
+        (
+
+            input.auraEffect
+
+            /
+
+            100
+
+        );
+
+
+
+
+
+
+
+    // společný effect
+
+    const totalEffectMultiplier =
+
+
+        1
+
+        +
+
+        (
+
+            (
+
+                input.linkBuffEffect
+
+                +
+
+                input.auraEffect
+
+            )
+
+            /
+
+            100
+
+        );
+
+
+
+
+
+
+
     const totalAddedFire =
 
 
@@ -152,7 +228,8 @@ export function calculateFlameLink(
 
         *
 
-        effectMultiplier;
+        totalEffectMultiplier;
+
 
 
 
@@ -171,7 +248,13 @@ export function calculateFlameLink(
         baseFire,
 
 
-        effectMultiplier,
+        linkEffectMultiplier,
+
+
+        auraEffectMultiplier,
+
+
+        totalEffectMultiplier,
 
 
         totalAddedFire
