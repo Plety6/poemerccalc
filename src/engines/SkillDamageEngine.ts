@@ -1,9 +1,7 @@
-import {
-    KineticBlastLevel20
-} from "../data/SkillData";
-
-
 export interface SkillDamageInput {
+
+
+    baseDamage:number;
 
 
     addedFire:number;
@@ -11,6 +9,7 @@ export interface SkillDamageInput {
     addedLightning:number;
 
     addedCold:number;
+
 
     attackSpeedMultiplier:number;
 
@@ -33,6 +32,7 @@ export interface SkillDamageResult {
 
 
 
+
 export function calculateKineticBlast(
 
     input:SkillDamageInput
@@ -41,9 +41,15 @@ export function calculateKineticBlast(
 
 
 
+    const baseDamage =
+
+        input.baseDamage;
+
+
+
     const hitDamage =
 
-        KineticBlastLevel20.baseDamage
+        baseDamage
 
         +
 
@@ -62,10 +68,6 @@ export function calculateKineticBlast(
 
     const attacksPerSecond =
 
-        KineticBlastLevel20.attackSpeed
-
-        *
-
         input.attackSpeedMultiplier;
 
 
@@ -82,7 +84,10 @@ export function calculateKineticBlast(
 
         estimatedDps:
 
-            hitDamage *
+            hitDamage
+
+            *
+
             attacksPerSecond
 
 

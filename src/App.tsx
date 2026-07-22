@@ -56,7 +56,7 @@ function App(){
 
 const [auraAuraEffect,setAuraAuraEffect] = useState(0);
 
-const [flameAuraEffect,setFlameAuraEffect] = useState(0);
+const [flameAuraEffect] = useState(0);
 
 
 

@@ -28,9 +28,7 @@ export interface BuildComparisonInput {
 
         angerLevel:number;
 
-        wrathLevel:number;
-
-        hatredLevel:number;
+        wrathLevel:number;        
 
         hasteLevel:number;        
 
@@ -81,9 +79,7 @@ export function compareBuilds(
         input.auraBuild.smiteLevel,
 
         auraEffect:
-        input.auraBuild.auraEffect,
-
-        gemLevels:0
+        input.auraBuild.auraEffect,    
 
     });
 
@@ -96,9 +92,7 @@ export function compareBuilds(
         input.auraBuild.mineLevel,
 
         auraEffect:
-        input.auraBuild.auraEffect,
-
-        gemLevels:0
+        input.auraBuild.auraEffect,    
 
     });
 
@@ -111,15 +105,10 @@ export function compareBuilds(
         input.flameBuild.life,
 
         flameLinkLevel:
-        input.flameBuild.flameLinkLevel,
-
-        gemLevels:0,
+        input.flameBuild.flameLinkLevel,       
 
         linkBuffEffect:
-        input.flameBuild.linkBuffEffect,
-
-        lightRadius:
-        input.flameBuild.lightRadius
+        input.flameBuild.linkBuffEffect,      
 
     });
 
@@ -134,8 +123,6 @@ export function compareBuilds(
         auraEffect:
         input.flameBuild.auraEffect,
 
-        gemLevels:0
-
     });
 
 
@@ -147,30 +134,45 @@ export function compareBuilds(
         input.flameBuild.mineLevel,
 
         auraEffect:
-        input.flameBuild.auraEffect,
-
-        gemLevels:0
+        input.flameBuild.auraEffect,  
 
     });
 
 
 
-    const auraTotal =
-    aura.totalAuraValue
-    +
-    auraSmite.totalSmiteValue
-    +
-    auraMine.totalTakenDamage;
+   const auraTotal =
 
+    (
 
+        aura.angerFire
 
-    const flameTotal =
+        +
+
+        aura.wrathLightning
+
+        +
+
+        auraSmite.scaledLightning
+
+    )
+
+    *
+
+    auraMine.takenMultiplier;
+
+const flameTotal =
+
+    (
         flame.totalAddedFire
-        +
-        flameSmite.totalSmiteValue
-        +
-        flameMine.totalTakenDamage;
 
+        +
+
+        flameSmite.scaledLightning
+    )
+
+    *
+
+    flameMine.takenMultiplier;
 
 
     return {
