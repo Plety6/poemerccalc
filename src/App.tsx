@@ -564,6 +564,107 @@ setReducedFireResistance={setFlameReducedFireResistance}
 
 <div className="panel">
 
+    <div className="panel">
+
+
+<h2>
+Enmity's Embrace
+</h2>
+
+
+<label>
+
+Base Fire Resistance:
+
+<input
+
+type="number"
+
+value={fireResistance}
+
+onChange={e=>
+setFireResistance(
+Number(e.target.value)
+)
+}
+
+/>
+
+</label>
+
+
+
+<label>
+
+Resistance Aura:
+
+<input
+
+type="checkbox"
+
+checked={fireAuraEnabled}
+
+onChange={e=>
+setFireAuraEnabled(
+e.target.checked
+)
+}
+
+/>
+
+</label>
+
+
+
+
+<label>
+
+Fire Aura Effect:
+
+<input
+
+type="number"
+
+value={fireAuraEffect}
+
+onChange={e=>
+setFireAuraEffect(
+Number(e.target.value)
+)
+}
+
+/>
+
+</label>
+
+
+
+
+
+<label>
+
+Reduced Fire Resistance:
+
+<input
+
+type="number"
+
+value={reducedFireResistance}
+
+onChange={e=>
+setReducedFireResistance(
+Number(e.target.value)
+)
+}
+
+/>
+
+</label>
+
+
+
+</div>
+
 
 <h2>
 Demon's Horn + Kinetic Blast
