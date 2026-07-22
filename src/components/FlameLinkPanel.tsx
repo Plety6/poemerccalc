@@ -199,13 +199,13 @@ onChange={e=>
 
 
 <h3>
-Aurabot
+Aura Effect:
 </h3>
 
 
 <label>
 
-Aura Effect:
+
 
 <input
 
