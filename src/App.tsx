@@ -124,11 +124,19 @@ const [auraLinkEffect,setAuraLinkEffect] = useState(200);
 // =====================
 
 
-const [life,setLife] = useState(8000);
+const [life,setLife] = useState(1000);
 
 const [flameLevel,setFlameLevel] = useState(25);
 
 const [linkEffect,setLinkEffect] = useState(200);
+
+const [flameFireResistance,setFlameFireResistance] = useState(75);
+
+const [flameFireAuraEnabled,setFlameFireAuraEnabled] = useState(true);
+
+const [flameFireAuraEffect,setFlameFireAuraEffect] = useState(100);
+
+const [flameReducedFireResistance,setFlameReducedFireResistance] = useState(70);
 
 
 const [flameSmiteLevel,setFlameSmiteLevel] = useState(30);
@@ -513,7 +521,34 @@ stormblastLevel={flameStormblastLevel}
 setStormblastLevel={setFlameStormblastLevel}
 
 
-/>
+
+
+// ENMITY EMBRACE
+
+fireResistance={flameFireResistance}
+
+setFireResistance={setFlameFireResistance}
+
+
+
+fireAuraEnabled={flameFireAuraEnabled}
+
+setFireAuraEnabled={setFlameFireAuraEnabled}
+
+
+
+fireAuraEffect={flameFireAuraEffect}
+
+setFireAuraEffect={setFlameFireAuraEffect}
+
+
+
+reducedFireResistance={flameReducedFireResistance}
+
+setReducedFireResistance={setFlameReducedFireResistance}
+
+
+ />
 
 
 </div>

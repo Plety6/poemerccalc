@@ -1,7 +1,6 @@
 interface FlameLinkPanelProps {
 
 
-
     life:number;
 
     setLife:(value:number)=>void;
@@ -30,6 +29,34 @@ interface FlameLinkPanelProps {
 
     setStormblastLevel:(value:number)=>void;
 
+
+
+    // =====================
+    // ENMITY EMBRACE
+    // =====================
+
+
+    fireResistance:number;
+
+    setFireResistance:(value:number)=>void;
+
+
+
+    fireAuraEnabled:boolean;
+
+    setFireAuraEnabled:(value:boolean)=>void;
+
+
+
+    fireAuraEffect:number;
+
+    setFireAuraEffect:(value:number)=>void;
+
+
+
+    reducedFireResistance:number;
+
+    setReducedFireResistance:(value:number)=>void;
 
 
 }
@@ -68,7 +95,30 @@ export default function FlameLinkPanel({
 
     stormblastLevel,
 
-    setStormblastLevel
+    setStormblastLevel,
+
+
+
+    // ENMITY
+
+    fireResistance,
+
+    setFireResistance,
+
+
+    fireAuraEnabled,
+
+    setFireAuraEnabled,
+
+
+    fireAuraEffect,
+
+    setFireAuraEffect,
+
+
+    reducedFireResistance,
+
+    setReducedFireResistance
 
 
 
@@ -78,210 +128,382 @@ export default function FlameLinkPanel({
 
 
 
-    return (
+return (
 
 
-        <div className="panel">
+<div className="panel">
 
 
-            <h2>
-                Flame Link Aurabot
-            </h2>
 
+<h2>
+Flame Link Support
+</h2>
 
 
 
 
-            <label>
 
 
-                Carry Life:
+<label>
 
 
-                <input
+Carry Life:
 
 
-                    type="number"
+<input
 
 
-                    value={life}
+type="number"
 
 
-                    onChange={e=>
+value={life}
 
 
-                        setLife(
+onChange={e=>
 
-                            Number(e.target.value)
+    setLife(
 
-                        )
+        Number(e.target.value)
 
-                    }
+    )
 
+}
 
-                />
 
+/>
 
-            </label>
 
+</label>
 
 
 
 
 
-            <label>
 
 
-                Flame Link Level:
 
+<label>
 
-                <input
 
+Flame Link Level:
 
-                    type="number"
 
+<input
 
-                    value={flameLevel}
 
+type="number"
 
-                    onChange={e=>
 
+value={flameLevel}
 
-                        setFlameLevel(
 
-                            Number(e.target.value)
+onChange={e=>
 
-                        )
+    setFlameLevel(
 
-                    }
+        Number(e.target.value)
 
+    )
 
-                />
+}
 
 
-            </label>
+/>
 
 
+</label>
 
 
 
 
-            <label>
 
 
-                Link Effect:
 
 
-                <input
+<label>
 
 
-                    type="number"
+Link Effect:
 
 
-                    value={linkEffect}
+<input
 
 
-                    onChange={e=>
+type="number"
 
 
-                        setLinkEffect(
+value={linkEffect}
 
-                            Number(e.target.value)
 
-                        )
+onChange={e=>
 
-                    }
+    setLinkEffect(
 
+        Number(e.target.value)
 
-                />
-                
+    )
 
-            </label>
+}
 
 
+/>
 
 
+</label>
 
 
 
-            <label>
 
 
-                Smite Level:
 
 
-                <input
 
+<h3>
+Enmity's Embrace
+</h3>
 
-                    type="number"
 
 
-                    value={smiteLevel}
 
 
-                    onChange={e=>
+<label>
 
 
-                        setSmiteLevel(
+Fire Resistance:
 
-                            Number(e.target.value)
 
-                        )
+<input
 
-                    }
 
+type="number"
 
-                />
 
+value={fireResistance}
 
-            </label>
 
+onChange={e=>
 
+    setFireResistance(
 
+        Number(e.target.value)
 
+    )
 
+}
 
 
-            <label>
+/>
 
 
-                Stormblast Level:
+</label>
 
 
-                <input
 
 
-                    type="number"
 
 
-                    value={stormblastLevel}
 
+<label>
 
-                    onChange={e=>
 
+Resistance Aura:
 
-                        setStormblastLevel(
 
-                            Number(e.target.value)
+<input
 
-                        )
 
-                    }
+type="checkbox"
 
 
-                />
+checked={fireAuraEnabled}
 
 
-            </label>
+onChange={e=>
 
+    setFireAuraEnabled(
 
+        e.target.checked
 
+    )
 
+}
 
-        </div>
 
+/>
 
-    );
+
+</label>
+
+
+
+
+
+
+
+
+<label>
+
+
+Aura Effect:
+
+
+<input
+
+
+type="number"
+
+
+value={fireAuraEffect}
+
+
+onChange={e=>
+
+    setFireAuraEffect(
+
+        Number(e.target.value)
+
+    )
+
+}
+
+
+/>
+
+
+</label>
+
+
+
+
+
+
+
+<label>
+
+
+Reduced Fire Resistance:
+
+
+<input
+
+
+type="number"
+
+
+value={reducedFireResistance}
+
+
+onChange={e=>
+
+    setReducedFireResistance(
+
+        Number(e.target.value)
+
+    )
+
+}
+
+
+/>
+
+
+</label>
+
+
+
+
+
+
+
+
+
+<h3>
+Smite / Stormblast
+</h3>
+
+
+
+
+
+
+<label>
+
+
+Smite Level:
+
+
+<input
+
+
+type="number"
+
+
+value={smiteLevel}
+
+
+onChange={e=>
+
+    setSmiteLevel(
+
+        Number(e.target.value)
+
+    )
+
+}
+
+
+/>
+
+
+</label>
+
+
+
+
+
+
+
+
+<label>
+
+
+Stormblast Level:
+
+
+<input
+
+
+type="number"
+
+
+value={stormblastLevel}
+
+
+onChange={e=>
+
+    setStormblastLevel(
+
+        Number(e.target.value)
+
+    )
+
+}
+
+
+/>
+
+
+</label>
+
+
+
+
+
+
+</div>
+
+
+);
 
 
 }
