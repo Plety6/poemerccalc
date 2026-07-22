@@ -128,7 +128,9 @@ const [life,setLife] = useState(1000);
 
 const [flameLevel,setFlameLevel] = useState(25);
 
-const [linkEffect,setLinkEffect] = useState(200);
+const [linkEffect,setLinkEffect] = useState(100);
+
+const [auraEffect, setAuraEffect] = useState(0);
 
 const [flameFireResistance,setFlameFireResistance] = useState(75);
 
@@ -491,6 +493,8 @@ setReducedFireResistance={setReducedFireResistance}
 
 <FlameLinkPanel
 
+auraEffect={auraEffect}
+setAuraEffect={setAuraEffect}
 
 life={life}
 

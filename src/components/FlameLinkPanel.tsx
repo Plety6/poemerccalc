@@ -57,7 +57,6 @@ setAuraEffect?:(value:number)=>void;
 
 export default function FlameLinkPanel({
 
-
     life,
     setLife,
 
