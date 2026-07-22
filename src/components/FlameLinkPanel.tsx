@@ -16,8 +16,9 @@ interface FlameLinkPanelProps {
     // AURABOT EFFECT
     // =====================
 
-    auraEffect:number;
-    setAuraEffect:(value:number)=>void;
+    auraEffect?:number;
+
+setAuraEffect?:(value:number)=>void; 
 
 
     smiteLevel:number;
@@ -211,13 +212,12 @@ Aura Effect:
 
 type="number"
 
-value={auraEffect}
+value={auraEffect ?? 0}
 
 onChange={e=>
 
-    setAuraEffect(
-
-        Number(e.target.value)
+      setAuraEffect?.(
+    Number(e.target.value)
 
     )
 

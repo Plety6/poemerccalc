@@ -19,7 +19,7 @@ export interface FlameLinkInput {
 
 
     // Aurabot Aura Effect
-    auraEffect:number;
+    auraEffect?:number;
 
 
 }
@@ -165,58 +165,51 @@ export function calculateFlameLink(
 
     // Aurabot Effect
 
-    const auraEffectMultiplier =
+   const auraEffectMultiplier =
 
+    1
 
-        1
+    +
 
-        +
+    (
 
-        (
+        (input.auraEffect ?? 0)
 
-            input.auraEffect
+        /
 
-            /
+        100
 
-            100
-
-        );
-
-
+    );
 
 
 
 
 
     // společný effect
+const totalEffectMultiplier =
 
-    const totalEffectMultiplier =
 
+    1
 
-        1
+    +
 
-        +
+    (
 
         (
 
-            (
+            input.linkBuffEffect
 
-                input.linkBuffEffect
+            +
 
-                +
+            (input.auraEffect ?? 0)
 
-                input.auraEffect
+        )
 
-            )
+        /
 
-            /
+        100
 
-            100
-
-        );
-
-
-
+    );
 
 
 
