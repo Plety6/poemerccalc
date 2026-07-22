@@ -1,0 +1,600 @@
+import { useState } from "react";
+
+import "./App.css";
+
+
+import AuraPanel from "./components/AuraPanel";
+import FlameLinkPanel from "./components/FlameLinkPanel";
+import ComparisonPanel from "./components/ComparisonPanel";
+
+
+import {
+    calculateAuras
+} from "./engines/AuraEngine";
+
+
+import {
+    calculateFlameLink
+} from "./engines/FlameLinkEngine";
+
+
+import {
+    calculateKineticBlast
+} from "./engines/KineticBlastEngine";
+
+
+import {
+    calculateSmite
+} from "./engines/SmiteEngine";
+
+
+import {
+    calculateStormblast
+} from "./engines/StormblastEngine";
+
+
+import {
+    DemonsHorn
+} from "./data/WandData";
+
+
+
+
+
+function App(){
+
+
+
+// =====================
+// SHARED AURA EFFECT
+// =====================
+
+
+const [auraEffect,setAuraEffect] =
+
+useState(200);
+
+
+
+
+
+// =====================
+// AURA BUILD
+// =====================
+
+
+const [angerLevel,setAngerLevel] =
+
+useState(21);
+
+
+const [wrathLevel,setWrathLevel] =
+
+useState(21);
+
+
+const [hasteLevel,setHasteLevel] =
+
+useState(21);
+
+
+
+const [auraSmiteLevel,setAuraSmiteLevel] =
+
+useState(30);
+
+
+
+const [auraStormblastLevel,setAuraStormblastLevel] =
+
+useState(30);
+
+
+
+
+
+
+// =====================
+// FLAME LINK BUILD
+// =====================
+
+
+const [life,setLife] =
+
+useState(8000);
+
+
+
+const [flameLevel,setFlameLevel] =
+
+useState(25);
+
+
+
+const [linkEffect,setLinkEffect] =
+
+useState(200);
+
+
+
+const [flameSmiteLevel,setFlameSmiteLevel] =
+
+useState(30);
+
+
+
+const [flameStormblastLevel,setFlameStormblastLevel] =
+
+useState(30);
+
+
+
+
+
+
+// =====================
+// AURA CALC
+// =====================
+
+
+const auraResult =
+
+calculateAuras({
+
+    auraEffect,
+
+    angerLevel,
+
+    wrathLevel,
+
+    hasteLevel
+
+});
+
+
+
+
+
+const auraSmite =
+
+calculateSmite({
+
+    smiteLevel:auraSmiteLevel,
+
+    auraEffect
+
+});
+
+
+
+
+
+const auraStormblast =
+
+calculateStormblast({
+
+    mineLevel:auraStormblastLevel,
+
+    auraEffect
+
+});
+
+
+
+
+
+
+const auraKB =
+
+calculateKineticBlast({
+
+    addedFire:
+
+        DemonsHorn.addedFire
+
+        +
+
+        auraResult.angerFire,
+
+
+
+    addedLightning:
+
+        auraResult.wrathLightning,
+
+
+
+    hasteSpeed:
+
+        auraResult.hasteSpeed,
+
+
+
+    damageTaken:
+
+        auraStormblast.takenMultiplier
+
+});
+
+
+
+
+
+
+
+// =====================
+// FLAME LINK CALC
+// =====================
+
+
+const flameResult =
+
+calculateFlameLink({
+
+    life,
+
+    flameLinkLevel:flameLevel,
+
+    linkBuffEffect:linkEffect
+
+});
+
+
+
+
+
+
+const flameSmite =
+
+calculateSmite({
+
+    smiteLevel:flameSmiteLevel,
+
+    auraEffect
+
+});
+
+
+
+
+
+const flameStormblast =
+
+calculateStormblast({
+
+    mineLevel:flameStormblastLevel,
+
+    auraEffect
+
+});
+
+
+
+
+
+
+
+const flameKB =
+
+calculateKineticBlast({
+
+    addedFire:
+
+        DemonsHorn.addedFire
+
+        +
+
+        flameResult.totalAddedFire,
+
+
+
+    addedLightning:
+
+        0,
+
+
+
+    hasteSpeed:
+
+        0,
+
+
+
+    damageTaken:
+
+        flameStormblast.takenMultiplier
+
+});
+
+
+
+
+
+
+
+const winner =
+
+
+auraKB.dps >
+
+flameKB.dps
+
+?
+
+"Aura Effect Aurabot"
+
+:
+
+"Flame Link Aurabot";
+
+
+
+
+
+
+
+return (
+
+<div className="container">
+
+
+
+<h1>
+KB Carry Aurabot Calculator
+</h1>
+
+
+
+
+
+<div className="grid">
+
+
+
+
+
+<AuraPanel
+
+
+auraEffect={auraEffect}
+
+setAuraEffect={setAuraEffect}
+
+
+
+angerLevel={angerLevel}
+
+setAngerLevel={setAngerLevel}
+
+
+
+wrathLevel={wrathLevel}
+
+setWrathLevel={setWrathLevel}
+
+
+
+hasteLevel={hasteLevel}
+
+setHasteLevel={setHasteLevel}
+
+
+
+smiteLevel={auraSmiteLevel}
+
+setSmiteLevel={setAuraSmiteLevel}
+
+
+
+stormblastLevel={auraStormblastLevel}
+
+setStormblastLevel={setAuraStormblastLevel}
+
+
+/>
+
+
+
+
+
+
+
+
+<FlameLinkPanel
+
+
+life={life}
+
+setLife={setLife}
+
+
+
+flameLevel={flameLevel}
+
+setFlameLevel={setFlameLevel}
+
+
+
+linkEffect={linkEffect}
+
+setLinkEffect={setLinkEffect}
+
+
+
+smiteLevel={flameSmiteLevel}
+
+setSmiteLevel={setFlameSmiteLevel}
+
+
+
+stormblastLevel={flameStormblastLevel}
+
+setStormblastLevel={setFlameStormblastLevel}
+
+
+/>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<div className="panel">
+
+
+<h2>
+Demon's Horn + Kinetic Blast
+</h2>
+
+
+
+
+
+<h3>
+Aura Effect Aurabot
+</h3>
+
+
+
+<p>
+Smite Lightning:
+{" "}
+{auraSmite.scaledLightning.toFixed(3)}
+</p>
+
+
+<p>
+Stormblast:
+{" "}
+{auraStormblast.takenMultiplier.toFixed(2)}
+</p>
+
+
+
+<p>
+Hit:
+{" "}
+{auraKB.hitDamage.toFixed(1)}
+</p>
+
+
+
+<p>
+Attack Speed:
+{" "}
+{auraKB.attackSpeed.toFixed(2)}
+</p>
+
+
+
+<p>
+DPS:
+{" "}
+{auraKB.dps.toFixed(1)}
+</p>
+
+
+
+
+
+
+
+<h3>
+Flame Link Aurabot
+</h3>
+
+
+
+<p>
+Added Fire:
+{" "}
+{flameResult.totalAddedFire.toFixed(1)}
+</p>
+
+
+
+<p>
+Smite Lightning:
+{" "}
+{flameSmite.scaledLightning.toFixed(3)}
+</p>
+
+
+
+<p>
+Stormblast:
+{" "}
+{flameStormblast.takenMultiplier.toFixed(2)}
+</p>
+
+
+
+<p>
+Hit:
+{" "}
+{flameKB.hitDamage.toFixed(1)}
+</p>
+
+
+
+<p>
+Attack Speed:
+{" "}
+{flameKB.attackSpeed.toFixed(2)}
+</p>
+
+
+
+<p>
+DPS:
+{" "}
+{flameKB.dps.toFixed(1)}
+</p>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<ComparisonPanel
+
+
+auraTotal={auraKB.dps}
+
+
+flameTotal={flameKB.dps}
+
+
+winner={winner}
+
+
+/>
+
+
+
+
+
+</div>
+
+);
+
+
+}
+
+
+
+export default App;
